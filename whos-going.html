@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who's Going - Vermont Snowbird</title>
+<style>
+:root{--green:#1e4d3b;--orange:#e2703a;--cream:#faf6ec;--ink:#22332b}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;background:var(--cream);color:var(--ink);padding:40px 20px 60px;text-align:center}
+h1{color:var(--green);font-size:clamp(1.8rem,5vw,2.4rem)}
+p.sub{margin:12px auto 0;max-width:600px;line-height:1.6}
+.bar{margin:26px 0 14px}
+button{font:inherit;padding:9px 20px;margin:0 4px;border:2px solid var(--green);background:#fff;color:var(--green);border-radius:8px;cursor:pointer}
+button.on{background:var(--green);color:var(--cream)}
+.wrap{overflow-x:auto;max-width:960px;margin:0 auto}
+table{border-collapse:collapse;width:100%;background:#fff;text-align:left}
+th,td{padding:10px 12px;border-bottom:1px solid #e4dfd0}
+th{background:var(--green);color:var(--cream)}
+a.cta{display:inline-block;margin-top:28px;padding:13px 30px;background:var(--green);color:var(--cream);text-decoration:none;border-radius:8px}
+a.cta:hover{background:var(--orange)}
+p.note{margin:22px auto 0;max-width:600px;font-size:.9rem;color:#5c6b62;line-height:1.5}
+a.home{color:var(--green)}
+</style></head><body>
+<h1>Who's Going</h1>
+<p class="sub">Vermonters heading south this winter. Spot someone on your route, then add your own trip to get connected.</p>
+<div class="bar">Browse: <button id="bName" class="on">By name</button><button id="bDate">By date</button></div>
+<div class="wrap"><table><thead><tr><th>Name</th><th>Vermont town</th><th>Heading to</th><th>When</th><th>Flying or driving</th><th>Room to haul</th></tr></thead><tbody id="rows"><tr><td colspan="6">Loading...</td></tr></tbody></table></div>
+<a class="cta" href="join.html">Add your trip</a>
+<p class="note">Only first names, towns and rough timing are shown. Contact details stay private. To connect with someone, add your trip and Tim will help make the introduction.</p>
+<p class="note"><a class="home" href="index.html">Back to Vermont Snowbird</a></p>
+<script>
+var SHEET="1-Bump02X7kd3IOT8L4pxE0sR8Lyy_WjwCDvUZLmvnKk",data=[],mode="name";
+var MON=["january","february","march","april","may","june","july","august","september","october","november","december"];
+function dkey(s){var m=/(early|mid|late)?\s*([a-z]+)\s*(\d{4})/i.exec(s||"");if(!m)return 99999;var i=MON.indexOf(m[2].toLowerCase());var p={early:0,mid:1,late:2}[(m[1]||"mid").toLowerCase()];return +m[3]*1000+i*10+p}
+function esc(t){var d=document.createElement("div");d.textContent=t==null?"":t;return d.innerHTML}
+function render(){var r=data.slice();r.sort(function(a,b){return mode==="name"?a[0].localeCompare(b[0]):dkey(a[3])-dkey(b[3])||a[0].localeCompare(b[0])});
+document.getElementById("rows").innerHTML=r.length?r.map(function(x){return"<tr>"+x.map(function(c){return"<td>"+esc(c)+"</td>"}).join("")+"</tr>"}).join(""):'<tr><td colspan="6">No trips yet. Be the first.</td></tr>';
+bName.className=mode==="name"?"on":"";bDate.className=mode==="date"?"on":""}
+bName.onclick=function(){mode="name";render()};bDate.onclick=function(){mode="date";render()};
+window.gv=function(t){data=(t.table.rows||[]).map(function(row){return[0,1,2,3,4,5].map(function(i){var c=row.c[i];return c&&c.v!=null?String(c.v):""})}).filter(function(x){return x[0]});render()};
+var s=document.createElement("script");s.src="https://docs.google.com/spreadsheets/d/"+SHEET+"/gviz/tq?tqx=out:json;responseHandler:gv&sheet=Public&headers=1";
+s.onerror=function(){document.getElementById("rows").innerHTML='<tr><td colspan="6">Could not load the list. Try again later.</td></tr>'};document.head.appendChild(s);
+</script></body></html>
