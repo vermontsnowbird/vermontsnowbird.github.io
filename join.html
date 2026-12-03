@@ -72,6 +72,9 @@
   button:hover { background: var(--orange); }
   p.privacy { margin-top: 18px; font-size: 0.8rem; color: #7a857e; text-align: center; line-height: 1.5; }
   a.home { display: block; text-align: center; margin-top: 22px; color: var(--green); font-size: 0.9rem; }
+  .pubnote{background:#fff4e8;border:1px solid #e2703a;border-radius:8px;padding:12px 14px;font-size:.92rem;line-height:1.5;margin-bottom:6px}
+  label.consent{display:block;margin-top:18px;font-size:.92rem;line-height:1.45}
+  label.consent input{width:auto;margin-right:8px;vertical-align:top;margin-top:4px}
 </style>
 </head>
 <body>
@@ -84,10 +87,12 @@
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_next" value="https://vermontsnowbird.com/thanks.html">
 
+      <div class="pubnote"><strong>This is a public directory.</strong> Your name, phone or email, town, destination, dates, flying or driving, and room to haul will be shown on the Who's Going page on vermontsnowbird.com, where anyone can see them. Your notes, meet-up and business answers are not shown.</div>
+
       <label for="name">Your name *</label>
       <input id="name" name="Name" type="text" required>
 
-      <label for="contact">Phone or email *</label>
+      <label for="contact">Phone or email * (shown publicly)</label>
       <input id="contact" name="Phone or email" type="text" required>
 
       <label for="town">Vermont town</label>
@@ -141,9 +146,11 @@
       <label for="notes">Notes</label>
       <textarea id="notes" name="Notes" placeholder="Anything else: vehicle space, dates flexible, etc."></textarea>
 
+      <label class="consent"><input type="checkbox" name="Public listing consent" value="Yes - I agree my name, contact info and dates are shown publicly on vermontsnowbird.com" required> I understand and agree that my name, contact info (phone or email) and trip dates will be shown publicly on vermontsnowbird.com. *</label>
+
       <button type="submit">Send my trip</button>
     </form>
-    <p class="privacy">Submissions go to the sheet's owner by email and are added to the private trip sheet. Nothing you enter here is published on the website.</p>
+    <p class="privacy">Your trip is added to the public Who's Going directory so Vermonters can find others on their route. It may take a few minutes to appear. To have your entry removed, email the site owner.</p>
   </div>
   <a class="home" href="/">Back to vermontsnowbird.com</a>
 </body>
