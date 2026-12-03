@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+<rect width="1200" height="1200" fill="#fdf8ee"/>
+<circle cx="600" cy="600" r="560" fill="#ffffff" stroke="#1f4e3d" stroke-width="14"/>
+<defs><clipPath id="c"><circle cx="600" cy="600" r="548"/></clipPath></defs>
+<g clip-path="url(#c)">
+<rect x="0" y="720" width="1200" height="480" fill="#f6c453" opacity="0.0"/>
+<rect x="0" y="830" width="1200" height="370" fill="#4fb3d9"/>
+<path d="M0 830 Q300 800 600 830 T1200 830 L1200 860 L0 860Z" fill="#7cc8e6"/>
+</g>
+<!-- Vermont -->
+<g transform="translate(250,150) scale(3.3)">
+<path d="M18,0 L80,0 L76,14 L70,22 L64,30 L66,38 L60,60 L52,96 L10,96 L14,70 L10,50 L16,36 L12,20 Z" fill="#2e7d5b" stroke="#1f4e3d" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M22,52 L34,32 L40,40 L46,28 L58,52 Z" fill="#fff"/>
+<path d="M34,32 L38,38 L30,38Z M46,28 L50,36 L42,36Z" fill="#cfe6dc"/>
+</g>
+<!-- route -->
+<path d="M450 470 C 620 560, 520 720, 700 790 S 740 800, 770 775" fill="none" stroke="#e8743b" stroke-width="16" stroke-dasharray="6 28" stroke-linecap="round"/>
+<path d="M455 475 C 600 545, 560 700, 690 770" fill="none" stroke="none"/>
+<polygon points="790,745 700,790 770,820" fill="#e8743b" transform="rotate(0)"/>
+<!-- sun -->
+<circle cx="900" cy="640" r="60" fill="#f6b73c"/>
+<g stroke="#f6b73c" stroke-width="12" stroke-linecap="round">
+<line x1="900" y1="540" x2="900" y2="560"/><line x1="990" y1="570" x2="975" y2="585"/><line x1="1010" y1="640" x2="990" y2="640"/><line x1="810" y1="570" x2="825" y2="585"/><line x1="790" y1="640" x2="810" y2="640"/></g>
+<!-- palm -->
+<path d="M930 830 Q950 760 925 700" fill="none" stroke="#7a4b24" stroke-width="22" stroke-linecap="round"/>
+<g fill="none" stroke="#1f8a4c" stroke-width="14" stroke-linecap="round">
+<path d="M925 700 Q880 660 820 690 Q880 670 925 700Z"/>
+<path d="M925 700 Q900 640 840 630 Q905 640 925 700Z"/>
+<path d="M925 700 Q950 635 1010 640 Q955 650 925 700Z"/>
+<path d="M925 700 Q985 670 1040 700 Q985 685 925 700Z"/>
+<path d="M925 700 Q930 650 960 600 Q945 650 925 700Z"/>
+</g>
+<rect x="150" y="890" width="900" height="200" rx="30" fill="#fdf8ee" stroke="#1f4e3d" stroke-width="6"/><text x="600" y="975" font-family="DejaVu Serif, Georgia, serif" font-weight="bold" font-size="92" fill="#1f4e3d" text-anchor="middle">VERMONT</text>
+<text x="600" y="1060" font-family="DejaVu Serif, Georgia, serif" font-weight="bold" font-size="92" fill="#e8743b" text-anchor="middle">SNOWBIRD</text>
+</svg>
