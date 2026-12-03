@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add your trip - Vermont Snowbird</title>
+<meta name="description" content="Add your trip south to the Vermont Snowbird sheet.">
+<style>
+  :root {
+    --green: #1e4d3b;
+    --orange: #e2703a;
+    --cream: #faf6ec;
+    --ink: #22332b;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: var(--cream);
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 40px 24px 64px;
+  }
+  .card {
+    width: 100%;
+    max-width: 520px;
+    background: #fff;
+    border: 1px solid #e6ddc8;
+    border-radius: 12px;
+    padding: 32px 28px;
+    box-shadow: 0 10px 30px rgba(30, 77, 59, 0.10);
+  }
+  img.mark { width: 84px; height: 84px; border-radius: 50%; display: block; margin: 0 auto 12px; }
+  h1 { font-size: 1.6rem; color: var(--green); text-align: center; }
+  p.sub { text-align: center; margin-top: 8px; font-size: 0.95rem; color: #5c6b62; }
+  form { margin-top: 24px; }
+  label {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--green);
+    margin: 16px 0 6px;
+  }
+  input, select, textarea {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 1rem;
+    font-family: inherit;
+    border: 1px solid #cfc5ab;
+    border-radius: 8px;
+    background: #fffdf7;
+    color: var(--ink);
+  }
+  textarea { min-height: 80px; resize: vertical; }
+  .row { display: flex; gap: 12px; }
+  .row > div { flex: 1; }
+  button {
+    display: block;
+    width: 100%;
+    margin-top: 26px;
+    padding: 14px;
+    background: var(--green);
+    color: var(--cream);
+    font-size: 1.05rem;
+    font-family: inherit;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    letter-spacing: 0.03em;
+  }
+  button:hover { background: var(--orange); }
+  p.privacy { margin-top: 18px; font-size: 0.8rem; color: #7a857e; text-align: center; line-height: 1.5; }
+  a.home { display: block; text-align: center; margin-top: 22px; color: var(--green); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <img class="mark" src="vsb.svg" alt="Vermont Snowbird logo">
+    <h1>Add your trip</h1>
+    <p class="sub">Tell the network when you're heading south. Your details go to the private trip sheet, not onto the public site.</p>
+    <form action="https://formsubmit.co/tradertim1@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="Vermont Snowbird sign-up">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" value="https://vermontsnowbird.com/thanks.html">
+
+      <label for="name">Your name *</label>
+      <input id="name" name="Name" type="text" required>
+
+      <label for="contact">Phone or email *</label>
+      <input id="contact" name="Phone or email" type="text" required>
+
+      <label for="town">Vermont town</label>
+      <input id="town" name="Vermont town" type="text">
+
+      <label for="dest">Heading to</label>
+      <input id="dest" name="Heading to" type="text" placeholder="e.g. Fort Myers / Naples, FL">
+
+      <div class="row">
+        <div>
+          <label for="leaving">Leaving (date)</label>
+          <input id="leaving" name="Leaving (date)" type="date">
+        </div>
+        <div>
+          <label for="back">Back (date)</label>
+          <input id="back" name="Back (date)" type="date">
+        </div>
+      </div>
+
+      <label for="mode">Flying or driving</label>
+      <select id="mode" name="Flying or driving">
+        <option value="">Choose one</option>
+        <option>Flying</option>
+        <option>Driving</option>
+      </select>
+
+      <label for="haul">Room to haul stuff?</label>
+      <select id="haul" name="Room to haul stuff?">
+        <option value="">Choose one</option>
+        <option>Yes</option>
+        <option>No</option>
+        <option>Maybe</option>
+      </select>
+
+      <label for="meet">Open to meeting up?</label>
+      <select id="meet" name="Open to meeting up?">
+        <option value="">Choose one</option>
+        <option>Yes</option>
+        <option>No</option>
+        <option>Maybe</option>
+      </select>
+
+      <label for="purpose">Business or recreation?</label>
+      <select id="purpose" name="Business or recreation?">
+        <option value="">Choose one</option>
+        <option>Recreation</option>
+        <option>Business</option>
+        <option>Both</option>
+      </select>
+
+      <label for="notes">Notes</label>
+      <textarea id="notes" name="Notes" placeholder="Anything else: vehicle space, dates flexible, etc."></textarea>
+
+      <button type="submit">Send my trip</button>
+    </form>
+    <p class="privacy">Submissions go to the sheet's owner by email and are added to the private trip sheet. Nothing you enter here is published on the website.</p>
+  </div>
+  <a class="home" href="/">Back to vermontsnowbird.com</a>
+</body>
+</html>
