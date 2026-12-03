@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <title>Who's Going - Vermont Snowbird</title>
 <style>
 :root{--green:#1e4d3b;--orange:#e2703a;--cream:#faf6ec;--ink:#22332b}
@@ -22,6 +23,9 @@ a.cta{display:inline-block;margin-top:28px;padding:13px 30px;background:var(--gr
 a.cta:hover{background:var(--orange)}
 p.note{margin:22px auto 0;max-width:600px;font-size:.9rem;color:#5c6b62;line-height:1.5}
 a.home{color:var(--green)}
+.flt{display:block;width:100%;max-width:520px;margin:0 auto 16px;padding:11px 12px;font:inherit;border:1px solid #cfc5ab;border-radius:8px;background:#fff}
+.row .v a{color:var(--green);font-weight:bold;word-break:break-all}
+.pub{font-size:.8rem;color:#7a857e;padding:8px 14px}
 .act{padding:10px 14px;border-top:1px solid #eee7d6}
 .act button.cbtn{width:100%;margin:0;padding:11px;background:var(--orange);border-color:var(--orange);color:#fff}
 .cf{padding:4px 14px 14px;display:none}
@@ -33,11 +37,12 @@ a.home{color:var(--green)}
 .cf p{font-size:.8rem;color:#7a857e;margin-top:10px;line-height:1.4}
 </style></head><body>
 <h1>Who's Going</h1>
-<p class="sub">Vermonters heading south this winter. Spot someone on your route, then add your own trip to get connected.</p>
+<p class="sub">Vermonters heading south this winter. Add your trip, then look for someone going your way. People who joined through the form show their contact info below, so you can call or email them.</p>
 <div class="bar">Browse: <button id="bName" class="on">By name</button><button id="bDate">By date</button></div>
+<input id="flt" class="flt" type="search" placeholder="Filter by town or destination" aria-label="Filter by town or destination">
 <div class="cards" id="cards"><div class="empty">Loading...</div></div>
 <a class="cta" href="join.html">Add your trip</a>
-<p class="note">Only first names, towns and rough timing are shown. Contact details stay private. Tap Contact on a card to send that person a note. Tim passes it along and they decide whether to reply.</p>
+<p class="note">This is a public directory. Anyone who adds a trip agrees to show their name, contact info and dates here. Older entries without contact info show a first name and rough timing only; tap Contact on those cards to send a note through the site owner.</p>
 <p class="note"><a class="home" href="index.html">Back to Vermont Snowbird</a></p>
 <script>
 var SHEET="1-Bump02X7kd3IOT8L4pxE0sR8Lyy_WjwCDvUZLmvnKk",data=[],mode="name";
@@ -46,13 +51,18 @@ var FIELDS=["Vermont town","Heading to","When","Flying or driving","Room to haul
 function dkey(s){var m=/(early|mid|late)?\s*([a-z]+)\s*(\d{4})/i.exec(s||"");if(!m)return 99999;var i=MON.indexOf(m[2].toLowerCase());var p={early:0,mid:1,late:2}[(m[1]||"mid").toLowerCase()];return +m[3]*1000+i*10+p}
 function attr(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
 function esc(t){var d=document.createElement("div");d.textContent=t==null?"":t;return d.innerHTML}
-function card(x){var h='<div class="card"><h2>'+esc(x[0])+'</h2>';for(var i=0;i<FIELDS.length;i++){var v=x[i+1]||"—";h+='<div class="row"><span class="k">'+FIELDS[i]+'</span><span class="v">'+esc(v)+'</span></div>'}var nm=attr(x[0]),tw=attr(x[1]);h+='<div class="act"><button type="button" class="cbtn">Contact '+esc(x[0])+'</button></div>';h+='<form class="cf" action="https://formsubmit.co/c6eac09ae56ef0301018dbc68beae99f" method="POST"><input type="hidden" name="_subject" value="Vermont Snowbird contact request for '+nm+'"><input type="hidden" name="_template" value="table"><input type="hidden" name="_next" value="https://vermontsnowbird.com/thanks.html"><input type="hidden" name="Wants to reach" value="'+nm+' ('+tw+')"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off"><label>Your name *</label><input type="text" name="From name" required><label>Phone or email *</label><input type="text" name="How to reach me" required><label>Short note *</label><textarea name="Note" required placeholder="e.g. I have a golf cart to bring down"></textarea><button type="submit" class="send">Send note</button><p>Your note is passed to '+esc(x[0])+', who decides whether to reply. No phone or email is ever shown here.</p></form>';return h+'</div>'}
-function render(){var r=data.slice();r.sort(function(a,b){return mode==="name"?a[0].localeCompare(b[0]):dkey(a[3])-dkey(b[3])||a[0].localeCompare(b[0])});
-document.getElementById("cards").innerHTML=r.length?r.map(card).join(""):'<div class="empty">No trips yet. Be the first.</div>';
+function fdate(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||"");if(!m)return s||"";return MON[+m[2]-1].slice(0,3).replace(/^./,function(c){return c.toUpperCase()})+" "+(+m[3])+", "+m[1]}
+function clink(c){c=(c||"").trim();if(!c)return"—";if(/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(c))return'<a href="mailto:'+attr(c)+'">'+esc(c)+'</a>';var d=c.replace(/\D/g,"");if(/^[0-9+()\-.\s]+$/.test(c)&&d.length>=7&&d.length<=15)return'<a href="tel:'+(c.charAt(0)==="+"?"+":"")+d+'">'+esc(c)+'</a>';return esc(c)}
+function cardPub(x){var nm=x[7]||x[0],dt=(x[9]||x[10])?(fdate(x[9])||"?")+(x[10]?" to "+fdate(x[10]):""):(x[3]||"—");var vals=[esc(x[1]||"—"),esc(x[2]||"—"),esc(dt),esc(x[4]||"—"),esc(x[5]||"—"),clink(x[8])],ks=["Vermont town","Heading to","Dates","Flying or driving","Room to haul stuff","Contact"];var h='<div class="card"><h2>'+esc(nm)+'</h2>';for(var i=0;i<ks.length;i++)h+='<div class="row"><span class="k">'+ks[i]+'</span><span class="v">'+vals[i]+'</span></div>';return h+'<div class="pub">Listed publicly with their permission.</div></div>'}
+function card(x){if(x[6].toLowerCase()==="yes"&&x[8])return cardPub(x);var h='<div class="card"><h2>'+esc(x[0])+'</h2>';for(var i=0;i<FIELDS.length;i++){var v=x[i+1]||"—";h+='<div class="row"><span class="k">'+FIELDS[i]+'</span><span class="v">'+esc(v)+'</span></div>'}var nm=attr(x[0]),tw=attr(x[1]);h+='<div class="act"><button type="button" class="cbtn">Contact '+esc(x[0])+'</button></div>';h+='<form class="cf" action="https://formsubmit.co/c6eac09ae56ef0301018dbc68beae99f" method="POST"><input type="hidden" name="_subject" value="Vermont Snowbird contact request for '+nm+'"><input type="hidden" name="_template" value="table"><input type="hidden" name="_next" value="https://vermontsnowbird.com/thanks.html"><input type="hidden" name="Wants to reach" value="'+nm+' ('+tw+')"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off"><label>Your name *</label><input type="text" name="From name" required><label>Phone or email *</label><input type="text" name="How to reach me" required><label>Short note *</label><textarea name="Note" required placeholder="e.g. I have a golf cart to bring down"></textarea><button type="submit" class="send">Send note</button><p>Your note is passed to '+esc(x[0])+', who decides whether to reply. No phone or email is ever shown here.</p></form>';return h+'</div>'}
+function render(){var q=(document.getElementById("flt").value||"").toLowerCase().trim();var r=data.filter(function(x){return!q||((x[1]||"")+" "+(x[2]||"")).toLowerCase().indexOf(q)>-1});r.sort(function(a,b){return mode==="name"?a[0].localeCompare(b[0]):dkey(a[3])-dkey(b[3])||a[0].localeCompare(b[0])});
+document.getElementById("cards").innerHTML=r.length?r.map(card).join(""):'<div class="empty">No matching trips. Try another town, or add yours.</div>';
 bName.className=mode==="name"?"on":"";bDate.className=mode==="date"?"on":""}
 document.getElementById("cards").addEventListener("click",function(e){var b=e.target;if(b.className!=="cbtn")return;var f=b.parentNode.nextSibling;f.classList.toggle("open")});
+document.getElementById("flt").oninput=render;
 bName.onclick=function(){mode="name";render()};bDate.onclick=function(){mode="date";render()};
-window.gv=function(t){data=(t.table.rows||[]).map(function(row){return[0,1,2,3,4,5].map(function(i){var c=row.c[i];return c&&c.v!=null?String(c.v):""})}).filter(function(x){return x[0]});render()};
+window.gv=function(t){data=(t.table.rows||[]).map(function(row){return[0,1,2,3,4,5,6,7,8,9,10].map(function(i){var c=row.c[i];if(!c||c.v==null)return"";return(i>8&&c.f)?String(c.f):String(c.v)})}).filter(function(x){return x[0]});render()};
 var s=document.createElement("script");s.src="https://docs.google.com/spreadsheets/d/"+SHEET+"/gviz/tq?tqx=out:json;responseHandler:gv&sheet=Public&headers=1";
 s.onerror=function(){document.getElementById("cards").innerHTML='<div class="empty">Could not load the list. Try again later.</div>'};document.head.appendChild(s);
 </script></body></html>
+
