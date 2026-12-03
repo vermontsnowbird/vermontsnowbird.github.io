@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vermont Snowbird</title>
+<meta name="description" content="A network for Vermonters traveling south to Florida and the Southeast: coordinate trips, share hauling space, and travel together.">
+<style>
+  :root {
+    --green: #1e4d3b;
+    --orange: #e2703a;
+    --cream: #faf6ec;
+    --ink: #22332b;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: var(--cream);
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    text-align: center;
+    padding: 48px 24px 64px;
+  }
+  .logo {
+    width: min(340px, 78vw);
+    height: auto;
+    border-radius: 50%;
+    box-shadow: 0 10px 30px rgba(30, 77, 59, 0.18);
+  }
+  h1 {
+    margin-top: 32px;
+    font-size: clamp(1.9rem, 5vw, 2.6rem);
+    color: var(--green);
+    letter-spacing: 0.04em;
+  }
+  h1 span { color: var(--orange); }
+  p.tagline {
+    margin-top: 14px;
+    font-size: clamp(1.05rem, 2.6vw, 1.25rem);
+    font-style: italic;
+    color: var(--green);
+  }
+  p.body {
+    margin-top: 22px;
+    max-width: 560px;
+    font-size: 1.05rem;
+    line-height: 1.65;
+  }
+  a.cta {
+    display: inline-block;
+    margin-top: 34px;
+    padding: 14px 34px;
+    background: var(--green);
+    color: var(--cream);
+    font-size: 1.05rem;
+    text-decoration: none;
+    border-radius: 8px;
+    letter-spacing: 0.03em;
+  }
+  a.cta:hover { background: var(--orange); }
+  footer {
+    margin-top: 56px;
+    font-size: 0.85rem;
+    color: #7a857e;
+  }
+</style>
+</head>
+<body>
+  <img class="logo" src="vsb.png" alt="Vermont Snowbird logo: Vermont with a dotted route south to a palm tree and sun">
+  <h1>Vermont <span>Snowbird</span></h1>
+  <p class="tagline">From the Green Mountains to the Sunshine State, together.</p>
+  <p class="body">
+    Vermont Snowbird is a private network for Vermonters heading south to Florida
+    and the Southeast for the winter. Share rides, coordinate travel dates, find
+    room to haul equipment, and meet up with friends making the same trip,
+    for business or for fun.
+  </p>
+  <a class="cta" href="mailto:tradertim1@gmail.com?subject=Vermont%20Snowbird%20access">Request an invite</a>
+  <footer>vermontsnowbird.com</footer>
+</body>
+</html>
