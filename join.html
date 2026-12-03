@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Add your trip - Vermont Snowbird</title>
-<meta name="description" content="Add your trip south to the Vermont Snowbird sheet.">
+<meta name="description" content="Add your trip, north or south, to the Vermont Snowbird directory.">
 <style>
   :root {
     --green: #1e4d3b;
@@ -81,13 +81,13 @@
   <div class="card">
     <img class="mark" src="vsb.svg" alt="Vermont Snowbird logo">
     <h1>Add your trip</h1>
-    <p class="sub">Tell the network when you're heading south. Your name, contact info and trip dates will be shown publicly in the Who's Going directory.</p>
+    <p class="sub">Tell the network which way you're traveling, north or south between Vermont and Florida. Your name, contact info and trip dates will be shown publicly in the Who's Going directory.</p>
     <form action="https://formsubmit.co/c6eac09ae56ef0301018dbc68beae99f" method="POST">
       <input type="hidden" name="_subject" value="Vermont Snowbird sign-up">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_next" value="https://vermontsnowbird.com/thanks.html">
 
-      <div class="pubnote"><strong>This is a public directory.</strong> Your name, phone or email, town, destination, dates, flying or driving, and room to haul will be shown on the Who's Going page on vermontsnowbird.com, where anyone can see them. Your notes, meet-up and business answers are not shown.</div>
+      <div class="pubnote"><strong>This is a public directory.</strong> Your name, phone or email, direction, home town, destination, dates, flying or driving, and room to haul will be shown on the Who's Going page on vermontsnowbird.com, where anyone can see them. Your notes, meet-up and business answers are not shown.</div>
 
       <label for="name">Your name *</label>
       <input id="name" name="Name" type="text" required>
@@ -95,11 +95,19 @@
       <label for="contact">Phone or email * (shown publicly)</label>
       <input id="contact" name="Phone or email" type="text" required>
 
-      <label for="town">Vermont town</label>
-      <input id="town" name="Vermont town" type="text">
+      <label for="direction">Which way are you traveling?</label>
+      <select id="direction" name="Direction">
+        <option value="">Choose one</option>
+        <option>Heading south (toward Florida)</option>
+        <option>Heading north (toward Vermont)</option>
+        <option>Both ways</option>
+      </select>
+
+      <label for="town">Home town and state</label>
+      <input id="town" name="Home town and state" type="text" placeholder="e.g. Burlington, VT or Naples, FL">
 
       <label for="dest">Heading to</label>
-      <input id="dest" name="Heading to" type="text" placeholder="e.g. Fort Myers / Naples, FL">
+      <input id="dest" name="Heading to" type="text" placeholder="e.g. Fort Myers, FL or Stowe, VT">
 
       <div class="row">
         <div>
@@ -150,7 +158,7 @@
 
       <button type="submit">Send my trip</button>
     </form>
-    <p class="privacy">Your trip is added to the public Who's Going directory so Vermonters can find others on their route. It may take a few minutes to appear. To have your entry removed, email the site owner.</p>
+    <p class="privacy">Your trip is added to the public Who's Going directory so travelers between Vermont and Florida can find others on their route, in either direction. It may take a few minutes to appear. To have your entry removed, email the site owner.</p>
   </div>
   <a class="home" href="/">Back to vermontsnowbird.com</a>
 </body>
