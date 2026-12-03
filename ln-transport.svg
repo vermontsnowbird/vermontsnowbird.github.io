@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <circle cx="120" cy="120" r="112" fill="#1e4d3b"/>
+  <circle cx="120" cy="120" r="98" fill="none" stroke="#faf6ec" stroke-width="3" stroke-dasharray="10 8"/>
+  <text x="120" y="86" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="46" font-weight="bold" fill="#e2703a">L&amp;N</text>
+  <g>
+    <rect x="46" y="104" width="86" height="32" rx="4" fill="#faf6ec"/>
+    <path d="M132 110 h24 l20 20 v6 h-44 z" fill="#faf6ec"/>
+    <rect x="138" y="114" width="14" height="12" rx="2" fill="#1e4d3b"/>
+    <circle cx="68" cy="142" r="10" fill="#faf6ec"/>
+    <circle cx="68" cy="142" r="4" fill="#1e4d3b"/>
+    <circle cx="112" cy="142" r="10" fill="#faf6ec"/>
+    <circle cx="112" cy="142" r="4" fill="#1e4d3b"/>
+    <circle cx="156" cy="142" r="10" fill="#faf6ec"/>
+    <circle cx="156" cy="142" r="4" fill="#1e4d3b"/>
+  </g>
+  <path d="M40 168 q40 -14 80 0 t80 0" fill="none" stroke="#e2703a" stroke-width="3" stroke-dasharray="8 6"/>
+  <text x="120" y="200" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="19" letter-spacing="4" fill="#faf6ec">TRANSPORT</text>
+</svg>
